@@ -1,10 +1,12 @@
 /* ===========================================================================
-   coach.js — the four-step nudge.
+   coach.js — the three-step nudge.
 
-       1  change the grouping in the view selector
-       2  open a sub-industry card to see its heatmap
-       3  open the trend drawer from a sparkline in the grid
-       4  search for a KIM to see what it drives
+       1  open a sub-industry card to see its heatmap
+       2  open the trend drawer from a sparkline in the grid
+       3  search for a KIM to see what it drives
+
+   (There used to be a first step on the View Selector's GROUP BY; it was
+   taken out so nothing overlays the selector.)
 
    THREE RULES IT KEEPS
    --------------------
@@ -15,7 +17,7 @@
    its own event on the bus — and the files that raise those events know
    nothing about this one.
 
-   IT CAN BE LEFT. Four steps across three screens is a tour rather than a
+   IT CAN BE LEFT. Three steps across three screens is a tour rather than a
    hint, and a reader who already knows the product must be able to get out
    of one. Every bubble carries a Skip and says how far along it is. Skip
    ends it for good.
@@ -34,11 +36,6 @@ window.KIM = window.KIM || {};
      that step is showing, because the card deck and the grid are both
      rebuilt from scratch whenever anything changes. */
   var STEPS = [
-    {
-      id: 'kim-coach-1',
-      ring: function () { return $('kim-groupby'); },
-      done: 'group-change'
-    },
     {
       float: 'below',
       says: 'Open a sub-industry to see the heatmap of everything driving it.',
@@ -180,7 +177,7 @@ window.KIM = window.KIM || {};
   var coach = {};
 
   coach.init = function () {
-    /* every Skip, including the two in the HTML and the one in the
+    /* every Skip, including the one in the HTML and the one in the
        bubble built here */
     document.addEventListener('click', function (e) {
       if (e.target.closest('[data-kim-skip]')) finish();

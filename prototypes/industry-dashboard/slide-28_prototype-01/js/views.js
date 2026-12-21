@@ -154,8 +154,11 @@ window.KIM = window.KIM || {};
         'No sub-industry has a material move in this grouping. Turn the switch off to see them all.'));
     }
 
+    /* "with material moves" is only true while the switch is on; with it
+       off the count is simply how many sub-industries are on show. */
     head('Overview of Sub-Industries',
-         KIM.pad2(shown) + ' / ' + total + ' sub-industries with material moves',
+         KIM.pad2(shown) + ' / ' + total + ' sub-industries' +
+           (KIM.state.matOnly ? ' with material moves' : ''),
          { filters: true });
   }
 
@@ -460,9 +463,8 @@ window.KIM = window.KIM || {};
       host.appendChild(body);
     });
 
-    var moved = all.filter(function (x) { return x.material; }).length;
-    head(name, KIM.pad2(moved) + ' / ' + KIM.pad2(all.length) + ' material movements',
-         { download: true });
+    /* no count badge on a KIM's results: the title stands alone */
+    head(name, '', { download: true });
   }
 
   /* ---------------------------------------------------------------------
