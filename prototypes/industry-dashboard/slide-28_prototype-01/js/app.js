@@ -171,7 +171,6 @@ window.KIM = window.KIM || {};
     wireHead();
     wireMode();
     KIM.views.openOverview();
-    KIM.coach.init();
   }
 
   if (document.readyState === 'loading') {

@@ -50,14 +50,12 @@ css/salt-theme-caraxes.css     EVERY colour and size — a copy of the case comp
 css/shell.css                  the frame, the app bar, the page band, the selector
 css/views.css                  the card deck, the heat grid, the KIM results
 css/drawer.css                 the trend panel and its two charts
-css/coach.css                  the nudge
 js/fit.js                      scales the 1440 x 1024 canvas to any window
 js/core.js                     helpers, the one piece of state, the message bus
 js/charts.js                   two inline SVG charts that know nothing about KIMs
 js/panel.js                    the View Selector
 js/views.js                    the three screens
 js/drawer.js                   the trend panel
-js/coach.js                    the four-step nudge
 js/app.js                      wires it together and starts it
 data/kims.js                   >>> ALL THE CONTENT. The file to edit. <<<
 ```
@@ -94,24 +92,10 @@ board. Measured at five window sizes from 900 × 620 to 2560 × 1300 — the des
 is drawn at 1440 × 1024 every time, scaling from 0.61 to 1.27, with no
 sideways scroll anywhere.
 
-### 3 · The nudge, in four steps
+### 3 · No tutorial
 
-1. change the grouping in the View Selector
-2. open a sub-industry card to see its heatmap
-3. open the trend drawer from a sparkline
-4. search for a KIM to see what it drives
-
-**It only ever advances on the real action.** There is no Next button walking
-ahead of the page, because the thing each step points at does not exist until
-the step before it has happened — the grid has no sparklines until a
-sub-industry is open. Each step waits for its own event on the bus in
-`core.js`, and the files that raise those events know nothing about the nudge.
-
-**Every bubble says "n of 4" and carries a Skip,** which ends the tour for
-good. Four steps across three screens is a tour rather than a hint, and a
-reader who already knows the product has to be able to leave one. The bubble
-and the ring are the case comparison's, so the two prototypes teach in one
-voice.
+The four-step nudge that used to walk a reader through the screen has been
+removed, at your request, so nothing overlays the page.
 
 ---
 
@@ -185,7 +169,6 @@ Everything is prefixed `kim-`.
 | card | `kim-main` `kim-card` `kim-searchrow` `kim-kimsearch` (+ `-input` `-x` `-suggest` `-clear`) `kim-viewhead` (`kim-view-title` `kim-view-count` `kim-matonly` `kim-layout-grid` `kim-layout-list` `kim-download`) |
 | screens | `kim-view` → `kim-view-overview` (`kim-cardgroups`, `kim-card-item`, `kim-card-pop`), `kim-view-sub` (`kim-grid` `kim-grid-scroll` `kim-columns-btn` `kim-legend` `kim-impact-scale`), `kim-view-metric` (`kim-metric-row` `kim-corr-neg` `kim-corr-pos`), `kim-loading` |
 | drawer | `kim-scrim` `kim-drawer` (`kim-drawer-crumb` `kim-drawer-close` `kim-drawer-body`) |
-| nudge | `kim-coach-1` … `kim-coach-4` and `is-coached` on whatever is being pointed at |
 
 ---
 
@@ -218,11 +201,6 @@ charts came out 12 pixels wide.
 sets its own `display` needs `[hidden] { display: none }` saying out loud, or a
 head tool told to hide stays on screen. The Download button was visible on the
 overview for exactly this reason.
-
-**A card is a `<button>`, so nothing clickable can go inside one.** That is why
-the nudge's bubbles for steps 2 and 3 are children of the view and are
-*measured* into place rather than sitting inside their targets — and why they
-divide the canvas scale back out before writing a number a stylesheet reads.
 
 **The hover breakdown flips rather than spilling.** It opens to the right of
 the movement count, which is right for four columns out of five; on the last
@@ -293,7 +271,7 @@ Everything else works: both searches, the grouping, the material-moves switch,
 the card/list toggle, the hover breakdown, opening a sub-industry, collapsing
 the three driver groups, folding the two column groups, the Columns menu, the
 trend drawer with its loader, ranges, range sliders and hover readout, the
-correlated sub-industry links, light/dark, and the nudge.
+correlated sub-industry links and light/dark.
 
 ---
 
@@ -306,8 +284,6 @@ correlated sub-industry links, light/dark, and the nudge.
   zero contrast failures**, worst 4.58 against a 4.5 bar (light) and 4.64
   (dark), with a three-colour self-test reading 21.00 — the filled material
   pill included, in both modes
-- the whole four-step journey driven end to end; each nudge step appears and
-  advances only on its own action, and Skip ends it
 - the range slider moves the window by keyboard as well as by pointer
   (JUL-2018 → APR-2019 on eight presses), and Escape closes the drawer
 - the Columns menu turns a group off and refuses to turn off the last one

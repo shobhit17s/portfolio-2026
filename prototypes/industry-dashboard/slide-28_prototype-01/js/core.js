@@ -1,7 +1,7 @@
 /* ===========================================================================
    core.js — the handful of things every other file needs: the namespace, a
    few element helpers, the icons, the one piece of state, and the little
-   message bus the nudge listens on.
+   message bus.
 
    THE SHAPE OF THIS BUILD
    -----------------------
@@ -10,7 +10,6 @@
        panel.js    the view selector on the left
        views.js    the three screens inside the card
        drawer.js   the trend panel
-       coach.js    the four-step nudge
        app.js      wires them together and starts
 
    Each file attaches one object to `window.KIM` and calls nothing at load
@@ -120,12 +119,10 @@ window.KIM = window.KIM || {};
   /* ---------------------------------------------------------------------
      THE BUS
      ---------------------------------------------------------------------
-     The nudge has to know when a grouping was chosen, a sub-industry
-     opened, a trend read and a KIM searched — four things that happen in
-     four different files. Without a bus, each of those files would have to
-     know the nudge exists, which is exactly the coupling that makes a
-     tour impossible to remove later. With it, they announce what they did
-     and carry on, and coach.js is the only file that listens. */
+     Files announce what they did (a grouping chosen, a sub-industry
+     opened, a trend read, a KIM searched) and carry on. It was built for
+     the tutorial nudge, which has since been removed; nothing listens
+     today, but the announcements cost nothing and keep the hook. */
   var subs = {};
   KIM.on = function (name, fn) { (subs[name] = subs[name] || []).push(fn); };
   KIM.emit = function (name, data) {
