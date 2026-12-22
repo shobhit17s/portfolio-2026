@@ -171,11 +171,18 @@ CS.CASE_STUDY = {
   /* ==================================================================== */
   personas: [
     { copy: 'user-1', glow: 'forest', media: 'slide-04_img-01',
-      media2: 'slide-04_user-1_collaboration-model' },
-    { copy: 'user-2', glow: 'mist',   media: 'slide-04_img-02',
+      media2: 'slide-04_user-1_collaboration-model' }
+    /* HIDDEN FOR NOW - only the Industry Expert is shown. With one person
+       the slide stops being a carousel by itself: no arrows, no counter, no
+       swipe. Their writing ('user-2', 'user-3' in copy.js) and drawings are
+       untouched. To bring them back, delete the marker line just above
+       user-2 and the marker line just below user-3. */
+    /* HIDDEN-START
+    ,{ copy: 'user-2', glow: 'mist',   media: 'slide-04_img-02',
       media2: 'slide-04_user-2_collaboration-model' },
     { copy: 'user-3', glow: 'fire',   media: 'slide-04_img-03',
       media2: 'slide-04_user-3_collaboration-model' }
+    HIDDEN-END */
   ],
 
   /* ==================================================================== */
