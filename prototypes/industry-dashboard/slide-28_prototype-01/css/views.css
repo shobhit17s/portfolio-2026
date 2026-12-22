@@ -133,6 +133,13 @@
   border-radius: var(--salt-palette-corner-weak);
 }
 .kim-movepill.is-quiet { background: var(--salt-container-tertiary-background); }
+/* A COUNT ABOVE ZERO TAKES THE DEEP RED OF THE MATERIAL PILL in the grid
+   (.kim-pct.is-material below) and of the Material Move tag in the
+   selector, so all three read as the same signal. A zero stays grey. */
+.kim-movepill:not(.is-quiet) {
+  color: var(--salt-actionable-cta-foreground);
+  background: var(--salt-content-negative-foreground);
+}
 
 /* THE HOVER BREAKDOWN. It is a child of the pill it belongs to, so it is
    placed by sitting inside it rather than by measurement — which matters,
@@ -159,6 +166,7 @@
   inset-inline-end: calc(100% + 10px);
 }
 .kim-movewrap:hover .kim-card-pop, .kim-movewrap:focus-within .kim-card-pop { display: grid; }
+.kim-card-pop { color: var(--salt-content-primary-foreground); }   /* not the pill's white */
 .kim-card-pop dt { color: var(--salt-content-secondary-foreground); }
 .kim-card-pop dd { margin: 0 0 var(--salt-spacing-100); font-weight: var(--salt-text-fontWeight-strong); }
 .kim-card-pop dd:last-child { margin-block-end: 0; }
