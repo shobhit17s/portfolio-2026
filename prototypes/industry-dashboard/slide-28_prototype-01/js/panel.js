@@ -30,8 +30,8 @@ window.KIM = window.KIM || {};
         { key: 'other', name: 'Other Sub-Industries', subs: subs.filter(function (s) { return !s.favourite; }) }
       ];
     }
-    var field = g === 'industry' ? 'industry' : 'country';
-    var order = g === 'industry' ? D.industries : D.countries;
+    var field = g === 'industry' ? 'industry' : 'region';
+    var order = g === 'industry' ? D.industries : D.regions;
     return order.map(function (name) {
       return {
         key: name, name: name,
@@ -50,7 +50,7 @@ window.KIM = window.KIM || {};
 
   function matchSearch(s, q) {
     if (!q) return true;
-    return (s.name + ' ' + s.industry + ' ' + s.country).toLowerCase().indexOf(q) > -1;
+    return (s.name + ' ' + s.industry + ' ' + s.region).toLowerCase().indexOf(q) > -1;
   }
 
   /* WHICH ONE IS CHOSEN, SAID IN THE MENU. A tick plus bold, because a
@@ -136,8 +136,8 @@ window.KIM = window.KIM || {};
       KIM.state.openGroups = {};
       /* THE BUTTON KEEPS SAYING "GROUP BY" whatever is chosen. A control
          that renames itself to its own answer stops being findable: the
-         reader looking for the grouping sees a button called "Country of
-         Assets" and has to work out that it is the thing they want. What
+         reader looking for the grouping sees a button called "Region"
+         and has to work out that it is the thing they want. What
          is chosen is said inside the menu instead, where it is read at
          the moment it matters — ticked, and in bold. */
       markChosen(value);

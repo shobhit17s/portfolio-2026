@@ -101,7 +101,7 @@ window.KIM = window.KIM || {};
      Everything the screen is, in one object. Nothing else keeps a copy:
      a view reads this, draws, and forgets. */
   KIM.state = {
-    group: 'favorites',     /* favorites | industry | country */
+    group: 'favorites',     /* favorites | industry | region */
     view: 'overview',       /* overview | sub | metric */
     subId: null,
     metricName: null,

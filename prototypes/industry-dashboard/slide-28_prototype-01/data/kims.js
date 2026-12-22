@@ -27,18 +27,20 @@
        KIM_DATA.quarters     ['4Q22', '3Q22', ...]   newest first, as drawn
        KIM_DATA.years        ['2022', '2021', ...]
        KIM_DATA.industries   the L1 grouping
-       KIM_DATA.countries    the country-of-assets grouping
+       KIM_DATA.regions      the region grouping (NA, LATAM, EMEA, APAC)
        KIM_DATA.subs         120 sub-industries
        KIM_DATA.metrics      every KIM, flat, so search is one pass
        KIM_DATA.metricsOf(subId)      the KIMs of one sub-industry, grouped
        KIM_DATA.trendOf(metricId)     the long monthly series for the drawer
 
    A SUB-INDUSTRY
-       id, name, industry, country, favourite, asOf,
+       id, name, industry, region, favourite, asOf,
        kims, material, mostMoved, drivers {volume:[x,y], price:[x,y], cost:[x,y]}
 
    A METRIC (a KIM)
        id, name, unit, category ('volume' | 'price' | 'cost'), subId,
+       source (who publishes it), region (where it is measured; 'Global'
+       for exchange-traded prices),
        freq ('Y-O-Y' | 'Q-O-Q' | 'M-O-M'), asOf, latest, pct, up,
        quarters [{value, impact, material}], years [{...}], material
        impact runs -1 (good for the sub-industry) to +1 (bad), and is what
@@ -84,11 +86,62 @@ window.KIM_DATA = (function () {
     'Shipping & Freight', 'Energy', 'Agriculture', 'Consumer Retail'
   ];
 
-  var COUNTRIES = [
-    'United States', 'Germany', 'Japan', 'Brazil', 'India', 'United Kingdom',
-    'Australia', 'Canada', 'France', 'China', 'Mexico', 'Italy',
-    'Spain', 'South Korea', 'Netherlands', 'Sweden'
+  /* BROAD REGIONS, NOT COUNTRIES. The View Selector groups by these and
+     the grid shows them; no screen names an individual country. The list
+     below was the old country rotation, kept only so each sub-industry
+     lands in the same region it implied before. */
+  var REGIONS = ['NA', 'LATAM', 'EMEA', 'APAC'];
+  var REGION_ROTATION = [
+    'NA', 'EMEA', 'APAC', 'LATAM', 'APAC', 'EMEA',
+    'APAC', 'NA', 'EMEA', 'APAC', 'LATAM', 'EMEA',
+    'EMEA', 'APAC', 'EMEA', 'EMEA'
   ];
+
+  /* WHO PUBLISHES EACH KIM. One answer per metric name, so the same KIM
+     says the same source in every sub-industry it appears in. A price set
+     on an exchange is a world price, so its region reads 'Global' rather
+     than the sub-industry's own. */
+  var SOURCES = {
+    'Industrial Production Index': 'National Statistics Office',
+    'Capacity Utilisation':        'Central Bank',
+    'New Orders':                  'National Statistics Office',
+    'Shipments':                   'Industry Association',
+    'Inventory to Sales Ratio':    'National Statistics Office',
+    'Housing Starts':              'Housing Ministry',
+    'Vehicle Registrations':       'Transport Ministry',
+    'Container Throughput':        'Port Authority',
+    'Rail Carloadings':            'Transport Ministry',
+    'Manufacturing PMI':           'Central Bank',
+    'Export Volumes':              'Trade Ministry',
+    'Import Volumes':              'Trade Ministry',
+    'Retail Sales Volume':         'National Statistics Office',
+    'Construction Permits':        'Housing Ministry',
+    'Fleet Utilisation':           'Transport Ministry',
+    'Steel PPI':                   'National Statistics Office',
+    'Aluminium LME Cash':          'Commodity Exchange',
+    'Copper LME Cash':             'Commodity Exchange',
+    'Brent Crude':                 'Commodity Exchange',
+    'Henry Hub Gas':               'Commodity Exchange',
+    'Container Freight Rate':      'Trade Ministry',
+    'Producer Price Index':        'National Statistics Office',
+    'Realised Selling Price':      'Industry Association',
+    'Spot Margin':                 'Industry Association',
+    'Contract Price Index':        'Trade Ministry',
+    'Wheat Futures':               'Commodity Exchange',
+    'Electricity Spot Price':      'Energy Regulator',
+    'Unit Labour Cost':            'National Statistics Office',
+    'Energy Cost per Tonne':       'Energy Regulator',
+    'Freight Cost Index':          'Transport Ministry',
+    'Scrap Input Cost':            'Industry Association',
+    'Resin Feedstock Cost':        'Industry Association',
+    'Coking Coal Cost':            'Commodity Exchange',
+    'Working Capital Days':        'Central Bank',
+    'Maintenance Capex':           'Industry Association',
+    'Insurance & Charter Cost':    'Industry Association',
+    'Fertiliser Input Cost':       'Agriculture Ministry',
+    'Packaging Cost Index':        'National Statistics Office',
+    'Wage Inflation':              'Central Bank'
+  };
 
   /* Fifteen sub-industries per industry, which is where the 120 comes
      from. They are ordinary trade names rather than anything proprietary. */
@@ -277,7 +330,7 @@ window.KIM_DATA = (function () {
     SUB_NAMES[ind].forEach(function (name, si) {
       var id = 'sub-' + ii + '-' + si;
       var r = rng(hash(id + name));
-      var country = COUNTRIES[(ii * 5 + si * 3) % COUNTRIES.length];
+      var region = REGION_ROTATION[(ii * 5 + si * 3) % REGION_ROTATION.length];
 
       /* HOW MANY KIMs OF EACH KIND. The sheet's hover card shows the three
          counts as "moved / total", so both halves live here. */
@@ -286,7 +339,7 @@ window.KIM_DATA = (function () {
       var nCos = 1 + Math.floor(r() * 6);
 
       /* ABOUT ONE SUB-INDUSTRY IN TEN IS MOVING AT ALL. It was a fifth,
-         which put a "Material Move" tag against nearly every country in
+         which put a "Material Move" tag against nearly every group in
          the selector — and a tag that is on everything has stopped being
          a tag. A dozen out of a hundred and twenty leaves the list quiet
          enough that the ones carrying a tag stand out. */
@@ -296,6 +349,13 @@ window.KIM_DATA = (function () {
       for (var a = 0; a < nVol; a++) mine.push(makeMetric(id, 'volume', POOL.volume[(si * 3 + a) % POOL.volume.length], a, moving));
       for (var b = 0; b < nPri; b++) mine.push(makeMetric(id, 'price', POOL.price[(si * 2 + b) % POOL.price.length], b + 7, moving));
       for (var c = 0; c < nCos; c++) mine.push(makeMetric(id, 'cost', POOL.cost[(si + c) % POOL.cost.length], c + 13, moving));
+
+      /* SOURCE AND REGION are added afterwards, and read no random
+         numbers, so every figure above is exactly what it was before. */
+      mine.forEach(function (m) {
+        m.source = SOURCES[m.name] || 'National Statistics Office';
+        m.region = m.source === 'Commodity Exchange' ? 'Global' : region;
+      });
 
       var moved = mine.filter(function (m) { return m.material; });
       var movedIn = function (cat) {
@@ -308,7 +368,7 @@ window.KIM_DATA = (function () {
         : mine.slice().sort(function (x, y) { return y.pct - x.pct; })[0];
 
       subs.push({
-        id: id, name: name, industry: ind, country: country,
+        id: id, name: name, industry: ind, region: region,
         favourite: r() < 0.14,
         asOf: dmy(r),
         kims: mine.length,
@@ -410,7 +470,7 @@ window.KIM_DATA = (function () {
     quarters: QUARTERS,
     years: YEARS,
     industries: INDUSTRIES,
-    countries: COUNTRIES,
+    regions: REGIONS,
     subs: subs,
     metrics: metrics,
     uniqueMetrics: uniqueMetrics,

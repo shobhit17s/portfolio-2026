@@ -247,6 +247,11 @@ window.KIM = window.KIM || {};
     r1.appendChild(th('Category & KIMs', { rowspan: 2, cls: 'kim-col-pin kim-col-1', scope: 'col' }));
     r1.appendChild(th('Latest Value', { rowspan: 2, cls: 'kim-col-pin kim-col-2', scope: 'col' }, '(as of date)', 'info'));
     r1.appendChild(th('% Change', { rowspan: 2, cls: 'kim-col-pin kim-col-3', scope: 'col' }, '(frequency)'));
+    /* SOURCE AND REGION sit just past the frozen block and scroll with the
+       figures: they are read once per KIM, not compared across quarters,
+       so they do not earn a frozen column's width. */
+    r1.appendChild(th('Source', { rowspan: 2, cls: 'kim-col-meta', scope: 'col' }));
+    r1.appendChild(th('Region', { rowspan: 2, cls: 'kim-col-meta', scope: 'col' }));
     if (nQ) r1.appendChild(groupTh('Quarterly Data', nQ, 'qOpen', drawSub));
     if (nY) r1.appendChild(groupTh('Annual Data', nY, 'yOpen', drawSub));
     r1.appendChild(th('Trend', { rowspan: 2, cls: 'kim-col-trend', scope: 'col' }));
@@ -291,6 +296,9 @@ window.KIM = window.KIM || {};
     c3.appendChild(el('span', 'kim-metric-freq', m.freq));
     tr.appendChild(c3);
 
+    tr.appendChild(el('td', 'kim-col-meta', m.source));
+    tr.appendChild(el('td', 'kim-col-meta', m.region));
+
     cols.forEach(function (c) {
       var cell = c.kind === 'q'
         ? m.quarters[D.quarters.indexOf(c.key)]
@@ -318,7 +326,7 @@ window.KIM = window.KIM || {};
     var table = KIM.clear($('kim-grid'));
     var cols = gridHead(table);
     var groups = D.metricsOf(sub.id);
-    var span = 3 + cols.length + 1;
+    var span = 3 + 2 + cols.length + 1;   /* frozen, source + region, figures, trend */
 
     var tbody = el('tbody');
     CATS.forEach(function (pair) {

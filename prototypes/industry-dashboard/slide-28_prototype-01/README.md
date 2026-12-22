@@ -40,6 +40,20 @@ grid, the trend drawer, and one KIM with everything it drives.
 5. **The loader is visible.** It was always being shown; it was being drawn
    at twelve pixels across.
 
+## The fourth round
+
+1. **The grid scrolls vertically everywhere.** Its scroll box was growing to
+   the full height of the table, so it never scrolled: long sub-industries
+   were cut off and the horizontal bar was hidden below the cut. Both
+   scrollbars now sit on the grid's own edges and are always drawn.
+2. **Two new columns in the sub-industry grid: Source and Region.** Source
+   is who publishes the KIM (National Statistics Office, Trade Ministry,
+   Central Bank, Transport Ministry and so on); Region is NA, LATAM, EMEA or
+   APAC, or Global for prices set on a commodity exchange. Both are in
+   `data/kims.js`.
+3. **GROUP BY offers Region instead of Country of Assets**, and the View
+   Selector lists NA, LATAM, EMEA and APAC. No screen names a country.
+
 ---
 
 ## What it is made of

@@ -208,6 +208,40 @@
 #kim-view-sub .kim-gridwrap { align-self: start; max-block-size: 100%; min-block-size: 0; }
 .kim-gridscroll { overflow: auto; min-block-size: 0; }
 
+/* THE SCROLL BOX HAS TO BE NO TALLER THAN THE WRAP IT SITS IN, or it never
+   scrolls. The wrap is a grid, and a grid's rows are `auto` unless told
+   otherwise - an auto row grows to fit its content, so the scroll box grew
+   to the full height of the table (a thousand pixels on a long
+   sub-industry) while the wrap clipped it at the card's edge. Nothing could
+   scroll vertically, the rows past the edge were simply cut off, and the
+   horizontal bar sat at the bottom of the hidden part, out of sight.
+   `minmax(0, 1fr)` makes the one row exactly the wrap's height: the wrap is
+   still as short as its rows when there are few, and the box inside scrolls
+   when there are many. */
+.kim-gridwrap { grid-template-rows: minmax(0, 1fr); }
+
+/* THE SCROLLBARS ARE ALWAYS THERE, at the right edge and along the bottom.
+   A Mac hides scrollbars until something moves, so a grid with eight more
+   quarters off to the right looked finished. Drawing the bar ourselves
+   (the -webkit- rules, read by Chrome, Edge and Safari) makes it permanent;
+   Firefox does not read those, and gets the standard properties instead. */
+.kim-gridscroll::-webkit-scrollbar { inline-size: 10px; block-size: 10px; width: 10px; height: 10px; }
+.kim-gridscroll::-webkit-scrollbar-track { background: var(--salt-container-secondary-background); }
+.kim-gridscroll::-webkit-scrollbar-thumb {
+  background: var(--salt-separable-primary-borderColor, #9aa5b1);
+  border-radius: 5px;
+  border: 2px solid var(--salt-container-secondary-background);
+}
+.kim-gridscroll::-webkit-scrollbar-thumb:hover { background: var(--salt-content-secondary-foreground); }
+.kim-gridscroll::-webkit-scrollbar-corner { background: var(--salt-container-secondary-background); }
+@supports not selector(::-webkit-scrollbar) {
+  .kim-gridscroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--salt-separable-primary-borderColor, #9aa5b1)
+                     var(--salt-container-secondary-background);
+  }
+}
+
 .kim-grid {
   inline-size: max-content; min-inline-size: 100%;
   border-collapse: separate; border-spacing: 0;
