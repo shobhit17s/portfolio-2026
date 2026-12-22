@@ -356,8 +356,11 @@ html, body { block-size: 100%; margin: 0; overflow: hidden; }
   letter-spacing: var(--salt-text-label-letterSpacing);
   padding: 2px var(--salt-spacing-100);
   white-space: nowrap;
-  color: var(--salt-content-negative-foreground);
-  background: var(--salt-content-negative-background);
+  /* THE SAME DEEP RED AS THE MATERIAL PILL IN THE GRID (.kim-pct.is-material
+     in views.css), so a "Material Move" in the selector and a material
+     figure in the grid read as one thing. Colour only; the shape is its own. */
+  color: var(--salt-actionable-cta-foreground);
+  background: var(--salt-content-negative-foreground);
   border-radius: var(--salt-palette-corner-weak);
 }
 
