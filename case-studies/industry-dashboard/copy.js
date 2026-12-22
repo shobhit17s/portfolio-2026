@@ -350,9 +350,9 @@ CS.COPY = {
     label: 'A last few enhancements',
     title: 'A last few enhancements',
     items: [
-      { n: '01', body: 'One of the iterations heavily relied on AI to formulate insights. However, the risk associated with the possibility of the model hallucinating were too high. Hence we wanted to take a more "human in the loop" approach.' },
-      { n: '02', body: 'Users wanted to have a view where they could look at one driver and all its correlated/impacted sub-industries.' },
-      { n: '03', body: 'Something wrong with the summary view. Just show sub-industries as cards, the ones that have been impacted as highlighted.' },]
+      { n: '01', body: 'The summary concept had to be modified, as my underlying assumption (drivers can be shown at a summary level) was wrong.' },
+      { n: '02', body: 'Users wanted to have a view where they could look at one driver and all its correlated/impacted sub-industries.' }
+    ]
   },
 
   'slide-23': {
